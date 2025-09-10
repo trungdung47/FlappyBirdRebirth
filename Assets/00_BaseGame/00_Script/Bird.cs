@@ -13,6 +13,8 @@ public class Bird : MonoBehaviour
     public SpriteRenderer sr;
     public PipeController pipe;
     public BirdName BirdName;
+    
+    public Animator  anim;
 
     private void Update()
     {

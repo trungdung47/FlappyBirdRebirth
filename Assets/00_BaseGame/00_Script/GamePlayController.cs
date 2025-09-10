@@ -11,9 +11,15 @@ public class GamePlayController : Singleton<GamePlayController>
     protected override void OnAwake()
     {
         base.OnAwake();
+        gameSceneUI.Init();
+        
+    }
+
+    public void StartGamePlay()
+    {
         pipeController.Init();
         enviromentController.Init();
-        gameSceneUI.Init();
+        birdController.Init();
     }
 }
 

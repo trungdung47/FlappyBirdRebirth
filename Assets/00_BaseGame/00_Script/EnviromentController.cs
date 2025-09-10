@@ -6,41 +6,53 @@ public class EnviromentController : MonoBehaviour
     public Transform background;
     public Transform ground;
 
+    public SpriteRenderer spriteRenderer;
+    public Vector2 startPosBG;
+    public Vector2 startPosG;
+
+    public float speedBG = 1f;
+    public float speedG = 2f;
+
+    private bool isRunning = false;
+
     public void Init()
     {
-        starPos_G = ground.position;
-        starPos_BG = background.position;
+        startPosBG = background.position;
+        startPosG = ground.position;
+        isRunning = true; // bắt đầu chạy khi Init được gọi
     }
 
-    public SpriteRenderer spriteRenderer;
-    public Vector2 starPos_BG;
-    public Vector2 starPos_G;
-
-
-    public float speedBG;
-    public float speedG;
+    public void Stop()
+    {
+        isRunning = false;
+        // reset về vị trí gốc nếu muốn
+        background.position = startPosBG;
+        ground.position = startPosG;
+    }
 
     void Update()
     {
-        GroundMove();
-        BgMove();
+        if (!isRunning) return;
+
+        MoveBackground();
+        MoveGround();
     }
 
-    private void BgMove()
+    private void MoveBackground()
     {
-        background.position += new Vector3(-1 * speedBG * Time.deltaTime, 0, 0);
-        if (background.position.x <= -17.29f)
+        background.position += Vector3.left * (speedBG * Time.deltaTime);
+        if (background.position.x <= -17.29f) // tuỳ giá trị map của bạn
         {
-            background.position = starPos_BG;
+            background.position = startPosBG;
         }
     }
 
-    private void GroundMove()
+    private void MoveGround()
     {
-        ground.position += new Vector3(-1 * speedG * Time.deltaTime, 0, 0);
-        if (ground.position.x <= -10.08f / 3)
+        ground.position += Vector3.left * (speedG * Time.deltaTime);
+        if (ground.position.x <= -10.08f) // chỉnh lại cho đúng chiều rộng sprite
         {
-            ground.position = starPos_G;
+            ground.position = startPosG;
         }
     }
 }
