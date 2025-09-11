@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 
 public class GameSceneUI : MonoBehaviour
@@ -13,9 +14,14 @@ public class GameSceneUI : MonoBehaviour
     public BtnSelectPlayer btnPurple;
     public Transform zoneSelectedBird;
     public Transform zonePlayGame;
+    public Transform zoneGameOver;
 
     public Button btnExitShop;
     public Button btnOpenShop;
+    public Button btnRestart;
+
+    public TMP_Text currentScoreText;
+    public TMP_Text highScoreText;
 
     public void Init()
     {
@@ -23,8 +29,10 @@ public class GameSceneUI : MonoBehaviour
         btnBlue.Init();
         btnYellow.Init();
 
+        zoneGameOver.gameObject.SetActive(false);
         zoneSelectedBird.gameObject.SetActive(false);
         zonePlayGame.gameObject.SetActive(true);
+        zonePoint.gameObject.SetActive(false);
         playGame.onClick.AddListener(delegate
         {
             GamePlayController.Instance.StartGamePlay();
@@ -43,6 +51,8 @@ public class GameSceneUI : MonoBehaviour
             Debug.Log("OpenShop");
             OpenShop();
         });
+
+        btnRestart.onClick.AddListener(delegate { GamePlayController.Instance.RestartGame(); });
     }
 
 
@@ -62,5 +72,36 @@ public class GameSceneUI : MonoBehaviour
     {
         zoneSelectedBird.gameObject.SetActive(false);
         zonePlayGame.gameObject.SetActive(true);
+    }
+
+    public void ShowGameOver()
+    {
+        zoneGameOver.gameObject.SetActive(true);
+    }
+
+    public void UpdatePoint(int score)
+    {
+        currentScoreText.text = "Score:" + score;
+
+        int highScore = PlayerPrefs.GetInt("HighScore", 0);
+        if (score > highScore)
+        {
+            PlayerPrefs.SetInt("HighScore", score);
+            highScore = score;
+        }
+
+        highScoreText.text = "High Score:" + highScore;
+    }
+
+    public Transform zonePoint;
+
+    public void ShowPointZone()
+    {
+        zonePoint.gameObject.SetActive(true);
+    }
+
+    public void HidePointZone()
+    {
+        zonePoint.gameObject.SetActive(false);
     }
 }

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2645901791117483306
+--- !u!1 &9189274011295414528
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,11 +8,12 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8840600786986511020}
-  - component: {fileID: 6957611483351055921}
-  - component: {fileID: 929900893151456021}
-  - component: {fileID: 8050045931060119854}
-  - component: {fileID: 2586104534127911925}
+  - component: {fileID: 5252615764227739217}
+  - component: {fileID: 668446677377352039}
+  - component: {fileID: 4938781361685907069}
+  - component: {fileID: 8180666010081620490}
+  - component: {fileID: 3531732615712975977}
+  - component: {fileID: 7814339755460928956}
   m_Layer: 0
   m_Name: Bird_Blue
   m_TagString: Untagged
@@ -20,28 +21,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8840600786986511020
+--- !u!4 &5252615764227739217
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645901791117483306}
+  m_GameObject: {fileID: 9189274011295414528}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.29, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &6957611483351055921
+--- !u!212 &668446677377352039
 SpriteRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645901791117483306}
+  m_GameObject: {fileID: 9189274011295414528}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -75,26 +76,69 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 5700e7d0d01df6247a98a73556d62e30, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.34, y: 0.24}
+  m_Size: {x: 2.125, y: 1.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &929900893151456021
+--- !u!95 &4938781361685907069
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9189274011295414528}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0c3d5a1099d01fa43b2e364243473c90, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8180666010081620490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9189274011295414528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92845e27bff2499e83eb95c936d5b7f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jumpForce: 5
+  rotationMultiplier: 5
+  maxUpRotation: 45
+  maxDownRotation: -90
+  rb: {fileID: 3531732615712975977}
+  BirdName: 0
+  anim: {fileID: 4938781361685907069}
+  wingFly: {fileID: 8300000, guid: 1a75b59ac1137b4468a4159beec03437, type: 3}
+  Die: {fileID: 8300000, guid: f7c2d53740110d746a908a877e7ec240, type: 3}
+  Point: {fileID: 8300000, guid: 11dd4f450fcd0f84fb188bcb86e0d9ec, type: 3}
+--- !u!50 &3531732615712975977
 Rigidbody2D:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645901791117483306}
+  m_GameObject: {fileID: 9189274011295414528}
   m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
@@ -102,7 +146,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1.5
+  m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -114,13 +158,13 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!60 &8050045931060119854
+--- !u!60 &7814339755460928956
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645901791117483306}
+  m_GameObject: {fileID: 9189274011295414528}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -150,40 +194,20 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.0625, y: 0.75}
-    newSize: {x: 0.34, y: 0.24}
+    oldSize: {x: 2.125, y: 1.5}
+    newSize: {x: 2.125, y: 1.5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.34375, y: 0.375}
-      - {x: -0.53125, y: 0.125}
-      - {x: -0.53125, y: -0.25}
-      - {x: -0.34375, y: -0.375}
-      - {x: 0.46875, y: -0.375}
-      - {x: 0.53125, y: -0.34375}
-      - {x: 0.53125, y: 0.125}
-      - {x: 0.375, y: 0.375}
+    - - {x: -0.6875, y: 0.75}
+      - {x: -1.0625, y: 0.25}
+      - {x: -1.0625, y: -0.5}
+      - {x: -0.6875, y: -0.75}
+      - {x: 0.9375, y: -0.75}
+      - {x: 1.0625, y: -0.6875}
+      - {x: 1.0625, y: 0.25}
+      - {x: 0.75, y: 0.75}
   m_UseDelaunayMesh: 0
---- !u!114 &2586104534127911925
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2645901791117483306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92845e27bff2499e83eb95c936d5b7f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  jumpForce: 5
-  rotationMultiplier: 5
-  maxUpRotation: 45
-  maxDownRotation: -90
-  rb: {fileID: 929900893151456021}
-  sr: {fileID: 6957611483351055921}
-  pipe: {fileID: 0}
-  BirdName: 0

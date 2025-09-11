@@ -12,6 +12,7 @@ public class BirdController : MonoBehaviour
 {
     public BirdName birdName;
     public List<Bird> lsBird = new();
+    public Transform startPosBird;
     public void Init()
     {
         SpawnBird();
@@ -20,6 +21,7 @@ public class BirdController : MonoBehaviour
     private void SpawnBird()
     {
         var birdClone = Instantiate(GetBirdByName());
+        birdClone.transform.position = startPosBird.position;
         Debug.Log(birdClone.name);
     }
 
